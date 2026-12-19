@@ -72,6 +72,11 @@ jobs:
           set -euo pipefail
           "$AA_TEST_MARIADB" --version
           "$AA_TEST_MARIADB" --default-character-set=utf8mb4 -uroot -h127.0.0.1 --batch --skip-column-names -e "SELECT VERSION() AS ci_mariadb_version;"
+          # Mirror the verified XAMPP MariaDB configuration
+          # (sql_mode=NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION),
+          # which the B1 validation harness was verified against.
+          "$AA_TEST_MARIADB" --default-character-set=utf8mb4 -uroot -h127.0.0.1 -e "SET GLOBAL sql_mode = 'NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION';"
+          "$AA_TEST_MARIADB" --default-character-set=utf8mb4 -uroot -h127.0.0.1 --batch --skip-column-names -e "SELECT @@GLOBAL.sql_mode AS ci_sql_mode;"
 
       - name: Ensure no production configuration is present
         run: |
