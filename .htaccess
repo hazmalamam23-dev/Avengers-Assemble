@@ -1,0 +1,32 @@
+# Avengers Assemble - deployed Apache hardening (local XAMPP).
+# No URL rewriting is required for the app; rules below only deny sensitive
+# paths and add browser security headers to static files.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Backend source/config/storage, SQL/schema files, tests and docs are not public.
+  RewriteRule ^(?:backend|database|tests|docs)(?:/|$) - [F,L]
+  # Hidden files/directories (.git, .env, .htaccess, ...).
+  RewriteRule (^|/)\. - [F,L]
+  # Database dumps, logs, mail files and editor/backup leftovers.
+  RewriteRule \.(?:sql|md|log|eml|ini|env|bak|tmp|swp|dist|sh|bat)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Do not advertise the PHP version.
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+  <FilesMatch "\.html$">
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  </FilesMatch>
+  <FilesMatch "\.(?:css|js|mjs|json|svg|png|jpe?g|gif|webp|ico|woff2?)$">
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+  </FilesMatch>
+</IfModule>

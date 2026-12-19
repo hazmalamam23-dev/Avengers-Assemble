@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in — Avengers Assemble</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-ar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" tabindex="-1" class="auth-page">
+    <aside class="auth-visual" aria-hidden="true">
+      <blockquote><p>Welcome back, <em>hero.</em></p></blockquote>
+    </aside>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <p class="eyebrow">Member access</p>
+        <h1 id="login-title">Log in</h1>
+        <p class="muted">Enter your details to rejoin the team.</p>
+
+        <div class="form-alert info" id="no-accounts" hidden>
+          No accounts exist on this server yet. <a href="register.html">Create the first one</a>.
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="identifier">Email or username</label>
+            <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="you@example.com">
+            <p class="field-error" id="identifier-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" class="toggle-pw" data-toggle-pw="password"></button>
+            </div>
+            <p class="field-error" id="password-error"></p>
+          </div>
+
+          <div class="form-foot">
+            <label class="check"><input type="checkbox" id="remember"> Keep me logged in</label>
+            <a href="forgot-password.html" id="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Log in</button>
+        </form>
+
+        <p class="switch">New here? <a href="register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <p class="staff-link"><a href="platform-admin/login.html" rel="nofollow">Staff access</a><button type="button" class="linklike" id="reset-data"></button></p>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/community-store.js"></script>
+  <script src="js/platform-store.js"></script>
+  <script src="js/seasons-store.js"></script>
+  <script src="js/ops-store.js"></script>
+  <script src="js/hr-store.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/stones.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-kit.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avengers Assemble — Join the team</title>
+  <meta name="description" content="Choose your Marvel hero, collect the six Infinity Stones and assemble with the team.">
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-ar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-inner">
+          <img class="hero-logo" src="assets/images/brand/logo-gold.png" alt="Avengers logo">
+          <p class="eyebrow">The Marvel Universe community</p>
+          <h1 id="hero-title">Avengers <span>Assemble</span></h1>
+          <p class="lead">Join a community, take your place in a committee and move through the six Infinity Stones of every season.</p>
+          <div class="hero-actions" id="hero-actions">
+            <a class="btn btn-primary" href="register.html">Join the team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="login.html">Log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <!-- Stones -->
+    <section class="section" id="stones" aria-labelledby="stones-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The season</p>
+          <h2 id="stones-title">Six Infinity Stones, six stages</h2>
+          <p class="lead">Each season is split into six sequential stages, one per stone. Your community's leadership schedules every stage. Only the current stage is open, and it closes automatically when its dates end.</p>
+        </div>
+        <div class="stone-grid">
+          <article class="stone-card s-power"><img src="assets/images/stones/power.png" alt="Power Stone"><h3>Power Stone</h3><p>Stage 1</p></article>
+          <article class="stone-card s-space"><img src="assets/images/stones/space.png" alt="Space Stone"><h3>Space Stone</h3><p>Stage 2</p></article>
+          <article class="stone-card s-reality"><img src="assets/images/stones/reality.png" alt="Reality Stone"><h3>Reality Stone</h3><p>Stage 3</p></article>
+          <article class="stone-card s-soul"><img src="assets/images/stones/soul.png" alt="Soul Stone"><h3>Soul Stone</h3><p>Stage 4</p></article>
+          <article class="stone-card s-mind"><img src="assets/images/stones/mind.png" alt="Mind Stone"><h3>Mind Stone</h3><p>Stage 5</p></article>
+          <article class="stone-card s-time"><img src="assets/images/stones/time.png" alt="Time Stone"><h3>Time Stone</h3><p>Stage 6</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heroes -->
+    <section class="section" id="heroes" aria-labelledby="heroes-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Earth's mightiest</p>
+          <h2 id="heroes-title">The original team</h2>
+        </div>
+        <div class="portrait-grid">
+          <figure class="portrait"><img src="assets/images/portraits/iron-man.jpg" alt="Iron Man portrait" loading="lazy"><figcaption>Iron Man</figcaption></figure>
+          <figure class="portrait"><img src="assets/images/portraits/captain-america.jpg" alt="Captain America portrait" loading="lazy"><figcaption>Captain America</figcaption></figure>
+          <figure class="portrait"><img src="assets/images/portraits/thor.jpg" alt="Thor portrait" loading="lazy"><figcaption>Thor</figcaption></figure>
+          <figure class="portrait"><img src="assets/images/portraits/hulk.jpg" alt="Hulk portrait" loading="lazy"><figcaption>Hulk</figcaption></figure>
+          <figure class="portrait"><img src="assets/images/portraits/black-widow.jpg" alt="Black Widow portrait" loading="lazy"><figcaption>Black Widow</figcaption></figure>
+          <figure class="portrait"><img src="assets/images/portraits/hawkeye.jpg" alt="Hawkeye portrait" loading="lazy"><figcaption>Hawkeye</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avatars -->
+    <section class="section" id="avatars" aria-labelledby="avatars-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Your identity</p>
+          <h2 id="avatars-title">Choose your hero</h2>
+          <p class="lead">24 characters from the Avengers, the Guardians and beyond. Pick one when you register.</p>
+        </div>
+        <div class="avatar-teaser" id="avatar-teaser" aria-hidden="true"></div>
+        <p style="text-align:center;margin-top:2rem"><a class="btn btn-primary" href="register.html" id="cta-bottom">Create your account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/community-store.js"></script>
+  <script src="js/platform-store.js"></script>
+  <script src="js/seasons-store.js"></script>
+  <script src="js/ops-store.js"></script>
+  <script src="js/hr-store.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/stones.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-kit.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>

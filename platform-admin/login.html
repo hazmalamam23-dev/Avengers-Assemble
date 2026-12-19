@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Platform Administration — Avengers Assemble</title>
+  <link rel="icon" type="image/png" href="../assets/images/brand/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <script src="../js/prefs.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/i18n-ar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" tabindex="-1" class="admin-login">
+    <section class="card" aria-labelledby="al-title">
+      <img class="logo" src="../assets/images/brand/logo-gold.png" alt="">
+      <p class="eyebrow" style="text-align:center">Restricted area</p>
+      <h1 id="al-title">Platform Administration</h1>
+      <p class="muted" style="text-align:center">Authorised platform administrators only.</p>
+
+      <form id="admin-form" novalidate>
+        <div class="field">
+          <label for="identifier">Administrator email</label>
+          <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="admin@example.com">
+          <p class="field-error" id="identifier-error"></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Sign in</button>
+      </form>
+      <p class="switch" style="text-align:center;margin-top:1.2rem"><a href="../login.html">&larr; Back to the member login</a></p>
+      <p class="muted" style="font-size:.75rem;text-align:center;margin-top:1rem">Only accounts with the Platform Super Admin role can sign in here. The PHP backend verifies the role and starts an HttpOnly server session.</p>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/permissions.js"></script>
+  <script src="../js/community-store.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/pages/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile — Avengers Assemble</title>
+  <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-ar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow">Member profile</p>
+        <h1>Your profile</h1>
+      </div>
+
+      <div class="profile-grid">
+        <aside class="card profile-card" aria-label="Profile summary">
+          <div class="avatar-xl"><img id="p-avatar" src="" alt=""></div>
+          <h2 id="p-username"></h2>
+          <span class="rank-badge" id="p-role"></span>
+          <p class="profile-bio" id="p-bio"></p>
+          <ul class="detail-list">
+            <li><span>Email</span><span id="p-email"></span></li>
+            <li><span>Date of birth</span><span id="p-dob"></span></li>
+            <li><span>Hero</span><span id="p-hero"></span></li>
+            <li><span>Favourite hero</span><span id="p-fav"></span></li>
+            <li><span>Member since</span><span id="p-since"></span></li>
+          </ul>
+          <p style="margin-top:1.2rem"><a class="btn btn-outline btn-sm" href="avatar.html">Change avatar</a></p>
+        </aside>
+
+        <div class="stack">
+          <section class="card" id="edit" aria-labelledby="edit-h">
+            <h2 id="edit-h">Edit profile</h2>
+            <form id="profile-form" novalidate>
+              <div class="field">
+                <label for="username">Username</label>
+                <input class="input" id="username" type="text" maxlength="20" autocomplete="username">
+                <p class="field-error" id="username-error"></p>
+              </div>
+              <div class="field">
+                <label for="bio">Bio <span class="muted" id="bio-count">0/200</span></label>
+                <textarea class="input" id="bio" maxlength="200" placeholder="Tell the team who you are…"></textarea>
+                <p class="field-error" id="bio-error"></p>
+              </div>
+              <div class="field">
+                <label for="favorite">Favourite hero</label>
+                <select class="input" id="favorite"><option value="">Choose a hero…</option></select>
+                <p class="field-error" id="favorite-error"></p>
+              </div>
+              <button class="btn btn-primary" type="submit">Save changes</button>
+            </form>
+          </section>
+
+          <section class="card" id="password" aria-labelledby="password-h">
+            <h2 id="password-h">Change password</h2>
+            <form id="password-form" novalidate>
+              <div class="field">
+                <label for="current-password">Current password</label>
+                <input class="input" id="current-password" type="password" autocomplete="current-password">
+                <p class="field-error" id="current-password-error"></p>
+              </div>
+              <div class="field">
+                <label for="new-password">New password</label>
+                <input class="input" id="new-password" type="password" autocomplete="new-password" aria-describedby="profile-pw-rules">
+                <p class="field-error" id="new-password-error"></p>
+                <ul class="pw-rules" id="profile-pw-rules">
+                  <li data-rule="length">8+ characters</li>
+                  <li data-rule="case">Upper and lowercase letters</li>
+                  <li data-rule="number">A number</li>
+                </ul>
+              </div>
+              <div class="field">
+                <label for="confirm-new-password">Confirm new password</label>
+                <input class="input" id="confirm-new-password" type="password" autocomplete="new-password">
+                <p class="field-error" id="confirm-new-password-error"></p>
+              </div>
+              <button class="btn btn-primary" type="submit" id="password-submit">Change password</button>
+            </form>
+          </section>
+
+          <section class="card danger-zone" aria-labelledby="danger-h">
+            <h2 id="danger-h">Account</h2>
+            <p class="muted">Deleting your account disables it and signs you out; it can no longer log in. Your name stays on records other people rely on (audit trail, position history). This cannot be undone.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="btn btn-ghost" type="button" id="logout-2">Log out</button>
+              <button class="btn btn-danger" type="button" id="delete-btn">Delete account</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="modal modal-danger" id="delete-dialog" aria-labelledby="del-h">
+      <h2 id="del-h">Delete account?</h2>
+      <p class="muted">Your account, memberships and committee seats will be erased. Records that other people rely on (audit trail, position history) keep your name. Type <strong>DELETE</strong> to confirm.</p>
+      <input class="input" id="del-confirm" type="text" autocomplete="off" aria-label="Type DELETE to confirm">
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="del-cancel">Cancel</button>
+        <button class="btn btn-danger btn-sm" type="button" id="del-ok" disabled>Delete forever</button>
+      </div>
+    </dialog>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/permissions.js"></script>
+  <script src="js/community-store.js"></script>
+  <script src="js/platform-store.js"></script>
+  <script src="js/seasons-store.js"></script>
+  <script src="js/ops-store.js"></script>
+  <script src="js/hr-store.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/avatars.js"></script>
+  <script src="js/stones.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-kit.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>

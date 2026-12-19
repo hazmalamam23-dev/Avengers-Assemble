@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# Avengers Assemble - repository ignore rules
+# Keep real configuration, runtime data, dumps and local evidence out of Git.
+# ---------------------------------------------------------------------------
+
+# Local configuration and secrets (never commit real values)
+backend/config.local.php
+backend/config.php
+config.local.php
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Database dumps, backups and local snapshots (schema.sql/migrations are tracked)
+*.sql.gz
+*.sql.zip
+*.sql.bak
+*.dump
+*.bak
+*.backup
+database/backups/
+database/dumps/
+
+# Logs, runtime storage, session files and development mail output
+backend/storage/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.eml
+*.session
+sessions/
+
+# UAT-generated private evidence, browser output and local DB snapshots
+aa_uat/
+uat_evidence/
+uat-logs/
+uat_final.json
+uat_browser*.json
+prod_baseline.json
+prod_after.json
+*.uat.json
+aa_it_*/
+aa_uat_run_*/
+aa_test_*/
+
+# Local/CI dependencies and generated artefacts
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-project
