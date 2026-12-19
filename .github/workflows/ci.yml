@@ -16,7 +16,10 @@ concurrency:
 jobs:
   checks:
     name: Static checks and API integration (PHP 8.3, MariaDB 10.11)
-    runs-on: ubuntu-latest
+    # Pinned to Ubuntu 24.04: its mariadb-client (10.11) matches the tested
+    # MariaDB 10.11 toolchain; the newer Ubuntu 26.04 client (11.8) requires
+    # TLS by default, which the CI-only MariaDB 10.11 service does not offer.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     # Ephemeral, isolated CI-only MariaDB instance. It has no repository
@@ -67,7 +70,8 @@ jobs:
       - name: Verify ephemeral CI database connectivity
         run: |
           set -euo pipefail
-          "$AA_TEST_MARIADB" -h 127.0.0.1 -P 3306 -u root --protocol=TCP -e "SELECT VERSION() AS ci_mariadb_version;"
+          "$AA_TEST_MARIADB" --version
+          "$AA_TEST_MARIADB" --default-character-set=utf8mb4 -uroot -h127.0.0.1 --batch --skip-column-names -e "SELECT VERSION() AS ci_mariadb_version;"
 
       - name: Ensure no production configuration is present
         run: |
