@@ -54,6 +54,9 @@ jobs:
           extensions: pdo_mysql, curl, mbstring, openssl
           coverage: none
           tools: none
+          # The verified XAMPP CLI has no OPcache. Disable it so the API
+          # suite's rapid testing->production config toggle is re-read.
+          ini-values: opcache.enable=0, opcache.enable_cli=0
 
       - name: Install MariaDB client and configure test environment
         run: |
