@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Static checks and API integration (PHP 8.3, MariaDB 10.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Ephemeral, isolated CI-only MariaDB instance. It has no repository
+    # secrets and is used exclusively for throwaway aa_test_* databases
+    # created and dropped by the test suites. No production configuration
+    # or production database credentials are available to this workflow.
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+          MARIADB_ROOT_HOST: "%"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+
+    env:
+      AA_TEST_NODE: node
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql, curl, mbstring, openssl
+          coverage: none
+          tools: none
+
+      - name: Install MariaDB client and configure test environment
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mariadb-client
+          MARIADB_CLIENT="$(command -v mariadb || command -v mysql)"
+          test -n "$MARIADB_CLIENT"
+          echo "AA_TEST_MARIADB=$MARIADB_CLIENT" >> "$GITHUB_ENV"
+          echo "AA_TEST_PHP=$(command -v php)" >> "$GITHUB_ENV"
+          echo "Using MariaDB client: $MARIADB_CLIENT"
+          php -v | head -n 1
+
+      - name: Verify ephemeral CI database connectivity
+        run: |
+          set -euo pipefail
+          "$AA_TEST_MARIADB" -h 127.0.0.1 -P 3306 -u root --protocol=TCP -e "SELECT VERSION() AS ci_mariadb_version;"
+
+      - name: Ensure no production configuration is present
+        run: |
+          set -euo pipefail
+          test ! -e backend/config.local.php
+          test ! -e backend/config.php
+          if env | grep -Eq '^AA_(CONFIG_LOCAL|DB_HOST|DB_PORT|DB_NAME|DB_USER|DB_PASS|TIMEZONE|ENV|MAIL_TRANSPORT|DEV_SHOW_RESET_LINK|SESSION_SAVE_PATH|BASE_URL)='; then
+            echo "Production configuration overrides must not be set in CI." >&2
+            exit 1
+          fi
+          echo "No production configuration files or overrides are present."
+
+      - name: PHP syntax checks (php -l)
+        run: |
+          set -euo pipefail
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | sort -z | xargs -0 -r -n1 php -l
+
+      - name: Static checks (schema validation uses throwaway aa_test_static_* database)
+        run: php tests/static_checks.php
+
+      - name: API integration tests (throwaway aa_test_it_* database only)
+        run: php tests/api_integration.php
+
+      - name: Detect optional browser smoke prerequisites
+        id: browser
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          NODE_OK=false
+          if command -v node >/dev/null 2>&1 && node -e 'const [maj] = process.versions.node.split(".").map(Number); process.exit(maj >= 22 && typeof WebSocket === "function" && typeof fetch === "function" ? 0 : 1)'; then
+            NODE_OK=true
+          fi
+          BROWSER_OK=false
+          REASON=""
+          if [ -z "$CHROME_BIN" ] || [ ! -x "$CHROME_BIN" ]; then
+            REASON="Chrome/Chromium not found"
+          elif [ "$NODE_OK" != true ]; then
+            REASON="Node.js 22+ with fetch/WebSocket not available"
+          else
+            # Preflight the same headless launch the smoke test uses. If the
+            # hosted runner cannot launch Chrome, report the test as skipped
+            # rather than failing or falsely passing it.
+            PROFILE_DIR="$(mktemp -d)"
+            set +e
+            "$CHROME_BIN" --headless=new --disable-gpu --no-first-run --no-default-browser-check \
+              --disable-extensions --disable-background-networking \
+              --user-data-dir="$PROFILE_DIR" --remote-debugging-port=0 about:blank >/dev/null 2>&1 &
+            CHROME_PID=$!
+            for _ in $(seq 1 40); do
+              [ -f "$PROFILE_DIR/DevToolsActivePort" ] && break
+              sleep 0.25
+            done
+            set -e
+            if [ -f "$PROFILE_DIR/DevToolsActivePort" ]; then
+              BROWSER_OK=true
+            else
+              REASON="headless Chrome could not start in this environment"
+            fi
+            kill "$CHROME_PID" >/dev/null 2>&1 || true
+            wait "$CHROME_PID" >/dev/null 2>&1 || true
+            rm -rf "$PROFILE_DIR"
+          fi
+          if [ "$BROWSER_OK" = true ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "AA_TEST_CHROME=$CHROME_BIN" >> "$GITHUB_ENV"
+            echo "Browser smoke prerequisites satisfied (Chrome: $CHROME_BIN, Node: $(node --version))."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Browser smoke skipped: $REASON."
+            echo "::notice title=Browser smoke skipped::$REASON"
+            echo "- Browser smoke: **SKIPPED** ($REASON)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Browser smoke tests (optional; throwaway aa_test_ui_* database)
+        if: steps.browser.outputs.available == 'true'
+        run: node tests/browser_smoke.mjs
